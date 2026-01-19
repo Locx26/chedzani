@@ -1,0 +1,15 @@
+com\securetrust\model\AccountType.class
+com\securetrust\model\SavingsAccount.class
+com\securetrust\model\Transaction.class
+com\securetrust\model\CustomerType.class
+com\securetrust\model\BaseAccount.class
+com\securetrust\model\Account.class
+com\securetrust\model\ChequeAccount.class
+com\securetrust\controller\LoginController.class
+com\securetrust\model\AccountOperations.class
+com\securetrust\MainApp.class
+com\securetrust\model\Customer.class
+com\securetrust\dao\BankingDao.class
+com\securetrust\controller\DashboardController.class
+com\securetrust\model\TransactionType.class
+com\securetrust\model\InvestmentAccount.class

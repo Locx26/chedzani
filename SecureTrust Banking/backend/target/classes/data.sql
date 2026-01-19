@@ -1,0 +1,2 @@
+-- Optional initial data (loaded automatically if you add INIT=RUNSCRIPT FROM 'classpath:data.sql' to DB_URL)
+INSERT INTO customers (full_name, email, password) VALUES ('Mooki', 'mooki@bac.bw', '123456');

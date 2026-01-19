@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.securetrust.controller.DashboardController"
+      style="-fx-background-color: linear-gradient(to bottom, #f093fb, #f5576c, #667eea); -fx-padding: 0;">
+
+    <ScrollPane fitToWidth="true" fitToHeight="false" style="-fx-background-color: linear-gradient(to bottom, #f093fb, #f5576c, #667eea); -fx-padding: 0;">
+        <VBox spacing="20" style="-fx-padding: 30px;">
+            
+            <!-- Header Section with Gradient Background -->
+            <VBox spacing="10" style="-fx-background-color: linear-gradient(to right, #667eea, #764ba2); -fx-padding: 25px; -fx-border-radius: 12; -fx-background-radius: 12; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 3);">
+                
+                <!-- Top Bar with Welcome and Logout Button -->
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <!-- Welcome Message -->
+                    <Label fx:id="welcomeLabel" text="Welcome!" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: linear-gradient(to right, #ffffff, #ecf0f1); -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 1, 1); HBox.hgrow: ALWAYS;"/>
+                    
+                    <!-- Logout Button -->
+                    <Button text="🚪 Logout" onAction="#handleLogout" style="-fx-background-color: rgba(231, 76, 60, 0.9); -fx-text-fill: #ffffff; -fx-font-size: 12px; -fx-padding: 8px 15px; -fx-border-radius: 6; -fx-background-radius: 6; -fx-font-weight: bold; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 3, 0, 0, 1);"/>
+                </HBox>
+                
+                <!-- Balance Card -->
+                <VBox spacing="8" style="-fx-background-color: rgba(255,255,255,0.95); -fx-padding: 15px 20px; -fx-border-radius: 8; -fx-background-radius: 8;">
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="💰 Current Balance:" style="-fx-font-size: 18px; -fx-text-fill: #7f8c8d;"/>
+                        <Label fx:id="balanceLabel" text="P 0.00" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: linear-gradient(to right, #2ecc71, #27ae60); -fx-effect: dropshadow(gaussian, rgba(46,204,113,0.3), 5, 0, 0, 0);"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+            
+            <!-- Deposit Section -->
+            <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 20px; -fx-border-radius: 10; -fx-background-radius: 10; -fx-border: 2 solid #ecf0f1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 2);">
+                
+                <Label text="💳 Deposit Funds" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 10px 0px 5px 0px;"/>
+                <Separator style="-fx-background-color: linear-gradient(to right, transparent, #bdc3c7, transparent); -fx-padding: 5px 0px;"/>
+                
+                <Label text="Amount (Pula)" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-font-weight: bold;"/>
+                <TextField fx:id="depositField" promptText="e.g., 1000.00" style="-fx-font-size: 13px; -fx-padding: 12px; -fx-border-width: 2; -fx-border-color: #ecf0f1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-background-color: #f8f9fa; -fx-text-fill: #2c3e50; -fx-prompt-text-fill: #95a5a6; HBox.hgrow: ALWAYS;"/>
+                
+                <Button text="✅ Deposit" onAction="#handleDeposit" style="-fx-background-color: linear-gradient(to bottom, #2ecc71, #27ae60); -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-padding: 12px; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 5, 0, 0, 2); HBox.hgrow: ALWAYS;"/>
+            </VBox>
+            
+            <!-- Interest Section -->
+            <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 20px; -fx-border-radius: 10; -fx-background-radius: 10; -fx-border: 2 solid #ecf0f1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 2);">
+                
+                <Label text="📈 Account Interest" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 10px 0px 5px 0px;"/>
+                <Separator style="-fx-background-color: linear-gradient(to right, transparent, #bdc3c7, transparent); -fx-padding: 5px 0px;"/>
+                
+                <Label text="Apply monthly interest to your account based on your customer type and account type." style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-wrap-text: true;"/>
+                
+                <Button text="⚡ Apply Monthly Interest" onAction="#handleApplyInterest" style="-fx-background-color: linear-gradient(to bottom, #f39c12, #e67e22); -fx-text-fill: #ffffff; -fx-font-size: 14px; -fx-padding: 12px; -fx-border-radius: 8; -fx-background-radius: 8; -fx-font-weight: bold; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 5, 0, 0, 2); HBox.hgrow: ALWAYS;"/>
+            </VBox>
+            
+            <!-- Transaction History Section -->
+            <VBox spacing="10" style="-fx-background-color: #ffffff; -fx-padding: 20px; -fx-border-radius: 10; -fx-background-radius: 10; -fx-border: 2 solid #ecf0f1; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 5, 0, 0, 2);">
+                
+                <Label text="📋 Transaction History" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-padding: 10px 0px 5px 0px;"/>
+                <Separator style="-fx-background-color: linear-gradient(to right, transparent, #bdc3c7, transparent); -fx-padding: 5px 0px;"/>
+                
+                <Label text="Recent transactions from your account" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                
+                <ListView fx:id="transactionList" prefHeight="250" style="-fx-border-width: 2; -fx-border-color: #ecf0f1; -fx-border-radius: 8; -fx-background-radius: 8; -fx-background-color: #f8f9fa; -fx-padding: 5px; -fx-effect: inset 0 1 3 rgba(0,0,0,0.1); VBox.vgrow: ALWAYS;"/>
+            </VBox>
+            
+            <!-- Status Message -->
+            <Label fx:id="statusLabel" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-alignment: center; -fx-wrap-text: true; -fx-padding: 10px;" alignment="CENTER"/>
+            
+            <!-- Footer -->
+            <VBox alignment="CENTER" spacing="5" style="-fx-padding: 15px 0px 0px 0px;">
+                <Separator style="-fx-background-color: linear-gradient(to right, transparent, #bdc3c7, transparent); -fx-padding: 5px 0px;"/>
+                <Label text="🔒 Your data is secure and stored in-memory for this session" style="-fx-font-size: 11px; -fx-text-fill: #95a5a6; -fx-font-style: italic;" alignment="CENTER"/>
+                <Label text="SecureTrust Bank © 2026 - All Rights Reserved" style="-fx-font-size: 10px; -fx-text-fill: #bdc3c7;" alignment="CENTER"/>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>
